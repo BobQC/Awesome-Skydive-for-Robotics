@@ -112,11 +112,10 @@ Instead of commanding end-effector steps directly, Skydive acts as a high-level 
 
 ## Open questions
 
-Looking across control interfaces and failure modes points to four open research directions:
+Looking across control interfaces and failure modes points to three open research directions:
 
 - **Streaming inference & real-time latency.** Most high-scoring setups pause physics between turns. Under 1× wall-clock time ([skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/README.md), [RoboClock](https://x.com/YujieZhao455906/status/2133299327309382015), [moving-conveyor trials](https://x.com/ChaoYuTHU/status/2132852964607844609)), 0.7–1.5 s action round trips cause dynamic tasks to fail. How should interfaces support continuous streaming actions, lookahead verification, and mid-motion preemption?
 - **Where to draw the System 2 / System 0 boundary.** Direct GUI/joint control struggles with contact-rich insertion and multi-finger dexterity ([UR3 pausing on contact](https://www.xiaohongshu.com/explore/6b2365d4000000000d039117), [pure-Skydive dexterous-hand failure](https://x.com/HaoZhe1451/status/2132894316800647406)), whereas pairing Skydive with a high-frequency tactile or locomotion specialist ([Sharpa CraftNet](https://x.com/SharpaRobotics/status/2133430460466463146), [BiGym 2.0](https://x.com/Nag1ovo/status/2133007888306049083)) solves much harder physical tasks. What minimal intermediate representation—waypoints, reference trajectories, semantic goals, or skill triggers—generalizes best across embodiments?
-- **3D spatial grounding from 2D streams.** Depth ambiguity in 2D RGB panels is the most common cause of missed grasps and premature stops on hardware. How do lightweight click-to-depth queries ([PyRUA](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive), [SkyRUA](https://github.com/HexaFuture/SkyRUA)), visual target cues, and 3D point-cloud drag UIs trade off generality against millimeter accuracy?
 - **Reproducible, latency-honest evaluation.** Community clips mix paused and real-time clocks, cherry-picked takes, iterative prompt edits, and hidden scripted skills. How can we standardize latency-aligned benchmarks ([RoboClock](https://github.com/roboclockai/roboclock), [RUABench](https://github.com/RLinf/RUABench), [robo-panda](https://github.com/vegetabledogzy/robo-panda)) so general computer-use agents and specialist VLAs/RUAs are compared fairly?
 
 ## Notable demos
