@@ -5,7 +5,14 @@ A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) 
 - **Curated and categorized.** Rather than cataloging every repetitive tabletop clip, we hand-pick quantitative [benchmark results](#benchmark-results) alongside diverse [notable demos](#notable-demos) grouped by distinct characteristics—early viral milestones, hierarchical tactile control, real-world skills, mobile humanoids, long-horizon simulation, and failure limits—with full community catalogs linked in [More demos](#more-demos).
 - **Clarifying the landscape for future research.** Beyond showcasing clips, this guide analyzes [control interfaces](#control-interfaces), tracks [related research](#related-research) (streaming RUAs, time-sensitive benchmarks, and open-source loops), and highlights [open questions](#open-questions) to help organize ideas and point toward follow-up work.
 
-[Benchmark results](#benchmark-results) · [Notable demos](#notable-demos) · [More demos](#more-demos) · [Control interfaces](#control-interfaces) · [Related research](#related-research) · [Open questions](#open-questions)
+## Contents
+
+- **[Benchmark results](#benchmark-results)** — [RoboDojo](#robodojo) · [RoboClock](#roboclock)
+- **[Notable demos](#notable-demos)** — [Early and viral pioneers](#early-and-viral-pioneers) · [Hierarchical control](#hierarchical-control-with-specialist-policies) · [Diverse real-world manipulation](#diverse-real-world-manipulation) · [Mobile manipulation and humanoids](#mobile-manipulation-and-humanoids) · [Long-horizon and dexterous simulation](#long-horizon-and-dexterous-simulation) · [Real-time and force-feedback limits](#real-time-and-force-feedback-limits)
+- **[More demos](#more-demos)** — Comprehensive community catalogs
+- **[Control interfaces](#control-interfaces)** — [GUI](#gui--buttons-keys-and-direct-manipulation) · [Single commands](#single-commands--one-turn-blocking-instruction) · [Asynchronous protocol](#asynchronous-protocol--non-blocking-commands-over-webrtc) · [Code as Policies](#code-as-policies--python-programs) · [Hybrid interface](#hybrid-interface--pixel-queries-commands-and-hotkeys) · [Hierarchical delegation](#hierarchical-delegation--high-level-agent-to-specialist-policy)
+- **[Related research](#related-research)** — [Streaming RUA](#streaming-rua) · [GUI4RUA](#gui4rua) · [Time-sensitive benchmarks](#time-sensitive-benchmarks) · [Open-source loops & GUI benchmarks](#open-source-skydive-style-loops-and-gui-benchmarks)
+- **[Open questions](#open-questions)** — Latency, System 2 / System 0 boundary, and evaluation
 
 ## Benchmark results
 
