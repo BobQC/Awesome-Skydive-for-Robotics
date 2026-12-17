@@ -101,7 +101,7 @@ Rather than automating a desktop browser, protocol bridges feed rendered camera 
 
 ### Hierarchical delegation · High-level agent to specialist policy
 
-Instead of commanding end-effector steps directly, Skydive acts as a high-level visual planner ("System 2") that sends semantic assignments, goals, or reference trajectories to a fast local controller ("System 0/1"). See also [Sharpa CraftNet](#hierarchical-control--skydive--specialist-policies) (100 Hz tactile hand) and [BiGym 2.0](#mobile-manipulation--humanoids) (GR00T-WBC locomotion) in Notable demos.
+Instead of commanding end-effector steps directly, Skydive acts as a high-level visual planner ("System 2") that sends semantic assignments, goals, or reference trajectories to a fast local controller ("System 0/1"). See also [Sharpa CraftNet](#hierarchical-control-with-specialist-policies) (100 Hz tactile hand) and [BiGym 2.0](#mobile-manipulation-and-humanoids) (GR00T-WBC locomotion) in Notable demos.
 
 <table>
 <tr>
