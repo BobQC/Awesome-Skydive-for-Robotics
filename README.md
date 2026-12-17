@@ -1,9 +1,9 @@
 # Awesome Skydive for Robotics
 
-A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) for robot manipulation. Rather than cataloging every repetitive tabletop clip, this guide selects distinct benchmarks, control interfaces, and representative demos to identify opportunities for future research.
+A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) for robot manipulation—bringing together quantitative benchmarks, categorized demos, interface analysis, and research directions in one place.
 
-- **Curated, not exhaustive.** Hundreds of community recordings now test similar pick-and-place setups. This list keeps only non-redundant examples with distinct capabilities, embodiments, or failure modes—browse [More demos](#more-demos) for full catalogs.
-- **Control interfaces & open questions.** Entries are grouped by the **control interface between the agent and the robot** and paired with [open questions](#open-questions) to compare design trade-offs and highlight open problems.
+- **Curated and categorized.** Rather than cataloging every repetitive tabletop clip, we hand-pick quantitative [benchmark results](#benchmark-results) alongside diverse [notable demos](#notable-demos) grouped by distinct characteristics—early viral milestones, hierarchical tactile control, real-world skills, mobile humanoids, long-horizon simulation, and failure limits—with full community catalogs linked in [More demos](#more-demos).
+- **Clarifying the landscape for future research.** Beyond showcasing clips, this guide analyzes [control interfaces](#control-interfaces), tracks [related research](#related-research) (streaming RUAs, time-sensitive benchmarks, and open-source loops), and highlights [open questions](#open-questions) to help organize ideas and point toward follow-up work.
 
 [Benchmark results](#benchmark-results) · [Notable demos](#notable-demos) · [More demos](#more-demos) · [Control interfaces](#control-interfaces) · [Related research](#related-research) · [Open questions](#open-questions)
 
