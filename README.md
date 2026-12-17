@@ -5,7 +5,7 @@ A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) 
 - **Curated, not exhaustive.** Hundreds of community recordings now test similar pick-and-place setups. This list keeps only non-redundant examples with distinct capabilities, embodiments, or failure modes—browse [More demos](#more-demos) for full catalogs.
 - **Control interfaces & open questions.** Entries are grouped by the **control interface between the agent and the robot** and paired with [open questions](#open-questions) to compare design trade-offs and highlight open problems.
 
-[Benchmark results](#benchmark-results) · [Control interfaces](#control-interfaces) · [Open questions](#open-questions) · [Notable demos](#notable-demos) · [More demos](#more-demos) · [Related research](#related-research)
+[Benchmark results](#benchmark-results) · [Notable demos](#notable-demos) · [More demos](#more-demos) · [Control interfaces](#control-interfaces) · [Related research](#related-research) · [Open questions](#open-questions)
 
 ## Benchmark results
 
@@ -33,94 +33,9 @@ A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) 
 
 </details>
 
-## Control interfaces
-
-Three design axes separate existing Skydive robotics setups: **who chooses the next action**, **whether physics waits for inference**, and **how much control is delegated to a local policy**.
-
-| Interface | What the agent submits | Physics timing | Example |
-| --- | --- | --- | --- |
-| GUI controls | Button clicks, held keys or 3D drags mapped to predefined motions | Live (typical) | Browser controls · RoboTwin 2.0 |
-| Single commands | One turn-blocking instruction that may span many motion steps | Paused between turns | Skydive Robot Harness |
-| Asynchronous protocol | Non-blocking JSON commands over WebRTC with lookahead and cancellation | Real time (~1×) | RoboParty · skydive-RUA |
-| Code as Policies | Python programs with variables, loops and conditional logic | Paused (sim) / Live (real) | SkyRUA |
-| Hybrid interface | Pixel-to-3D depth queries, registered primitives and hotkeys | Live video (15 Hz) | PyRUA-Skydive |
-| Hierarchical delegation | High-level visual assignments, targets or trajectories to a specialist controller | Decoupled fast loop | Embodive · Sharpa CraftNet |
-
-### GUI · Buttons, keys and direct manipulation
-
-Skydive operates a visual control panel. Designers control both granularity and interaction style—from discrete step buttons and keystrokes ([GUMI](https://showlab.github.io/Show-Harness/)) to continuous hold-to-move `WASD` + mouse teleoperation ([Most Robotic](https://x.com/lucyjcai/status/2133300419321561531)) and 3D drag / point-cloud handles ([robo-panda](https://github.com/vegetabledogzy/robo-panda), [LIBERO point-cloud dragging](https://www.xiaohongshu.com/explore/6b22a695000000000f0310f0)). The following demos do not identify their interfaces as GUMI.
-
-<table>
-<tr>
-<td width="32%"><a href="https://x.com/nikhilabm/status/2132725993974743377"><img src="assets/christmas-box.jpg" alt="Two arms packing a gift box" width="320"></a></td>
-<td><a href="https://x.com/nikhilabm/status/2132725993974743377"><strong>Browser controls · Nikhil Abraham</strong></a><br>Hardware. Skydive clicks browser controls to pack a Christmas gift box with two arms. The author reports a correction during packing.</td>
-</tr>
-<tr>
-<td width="32%"><a href="https://x.com/PLUS_W8VE/status/2132810554477867477"><img src="assets/robotwin-keyboard.jpg" alt="Multiple camera views of the simulated arms" width="320"></a></td>
-<td><a href="https://x.com/PLUS_W8VE/status/2132810554477867477"><strong>Keyboard control · RoboTwin 2.0</strong></a><br>Simulation. Jiawei Wang maps keys to two arms. The clips show successful stacking and cup placement. The drawer clip ends with the cube still outside, and the author reports other failed attempts.</td>
-</tr>
-</table>
-
-### Single commands · One turn-blocking instruction
-
-<table>
-<tr>
-<td width="32%"><a href="https://github.com/by-luckk/skydive-robot-harness"><img src="assets/skydive-robot-harness.jpg" alt="ARX X5 arms and three camera views" width="320"></a></td>
-<td><a href="https://github.com/by-luckk/skydive-robot-harness"><strong>Skydive Robot Harness · RoboDojo</strong></a><br>Skydive reads three RGB views and types one command. The controller can execute many simulation steps before returning updated images and robot state. Physics pauses between submissions. The latest release expands replays to all 54 RoboDojo tasks and adds a printable ChArUco camera calibration kit.</td>
-</tr>
-</table>
-
-### Asynchronous protocol · Non-blocking commands over WebRTC
-
-Rather than automating a desktop browser, protocol bridges feed rendered camera panels directly over WebRTC and accept structured commands while simulation time keeps advancing. Unofficial [Freefall](https://github.com/colonelpanic8/freefall)-based bridges explore similar headless loops.
-
-<table>
-<tr>
-<td width="32%"><a href="https://github.com/Roboparty/skydive-RUA"><img src="assets/roboparty-six-lifts.jpg" alt="Six synchronized RoboDojo pickup trials showing final lift heights" width="320"></a></td>
-<td><a href="https://github.com/Roboparty/skydive-RUA"><strong>RoboParty · skydive-RUA</strong></a><br>A Go WebRTC daemon (<code>ruad</code>, targeting 24 fps H.264) streams camera panels directly to Skydive and receives JSON commands over the data channel while RoboDojo runs at <strong>0.996× real time</strong> without pausing. Supports one-step endpoint lookahead verification and mid-motion action cancellation when goals change.</td>
-</tr>
-</table>
-
-### Code as Policies · Python programs
-
-<table>
-<tr>
-<td width="32%"><a href="https://github.com/HexaFuture/SkyRUA"><img src="assets/skyrua-parallel.jpg" alt="Two RoboDojo episodes beside a Python editor" width="320"></a></td>
-<td><a href="https://github.com/HexaFuture/SkyRUA"><strong>SkyRUA · RoboDojo &amp; real arms</strong></a><br>Skydive writes Python in a browser. A program can call several robot functions, query depth-based <code>to_world</code> coordinates, and retain variables across submissions. In simulation, physics pauses while the agent writes code; the latest release also drives physical dual AgileX PiPER-X arms and a Franka Research 3 live.<br><b>Variants</b> · <a href="https://www.xiaohongshu.com/explore/6b22a3db000000000202e640">ThreadRUA</a> assigns each arm its own Python session so Skydive can draft the next move while the other arm retreats; <a href="https://github.com/arpitg1304/armature">Armature</a> lets Skydive submit a full 57-step motion plan in one turn.</td>
-</tr>
-</table>
-
-### Hybrid interface · Pixel queries, commands and hotkeys
-
-<table>
-<tr>
-<td width="32%"><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive"><img src="assets/pyrua-skydive.jpg" alt="PyRUA multi-camera video feed" width="320"></a></td>
-<td><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive"><strong>PyRUA-Skydive · LIBERO, RoboDojo and RoboCasa365</strong></a><br>The bridge streams multiple camera views at 15 Hz. The agent combines three input modes across turns.<br><b>Click</b> · Query a pixel’s 3D surface position using camera depth. The arm stays still.<br><b>Text</b> · Call one registered primitive, such as <code>move_to</code>, then inspect the result. A second call in the same message is rejected.<br><b>Hotkey</b> · Press <code>S</code> to read state or <code>E</code> / <code>D</code> to open / close the right gripper. <a href="https://github.com/DAGroup-PKU/PyRUA-Lean/blob/80838c818d8cadf0ca5f4cd409378ab053e77a33/docs/skydive/RECIPE.md">Action mapping</a> · A <a href="https://x.com/zhoudaquan21/status/2133024259069083917">hardware test</a> completes a pen-in-holder task in 28.2 s (vs. 30 s for PyRUA-Coder 1.0 on the same primitives).</td>
-</tr>
-</table>
-
-### Hierarchical delegation · High-level agent to specialist policy
-
-Instead of commanding end-effector steps directly, Skydive acts as a high-level visual planner ("System 2") that sends semantic assignments, goals, or reference trajectories to a fast local controller ("System 0/1"). See also [Sharpa CraftNet](#hierarchical-control-with-specialist-policies) (100 Hz tactile hand) and [BiGym 2.0](#mobile-manipulation-and-humanoids) (GR00T-WBC locomotion) in Notable demos.
-
-<table>
-<tr>
-<td width="32%"><a href="https://github.com/AnAQwQ/Embodive"><img src="assets/embodive.jpg" alt="AgiBot G1 dual-arm sorting view with head, wrist and external cameras" width="320"></a></td>
-<td><a href="https://github.com/AnAQwQ/Embodive"><strong>Embodive · AgiBot G1 &amp; ARX X5</strong></a><br>Skydive sees a single image and a sorting rule and outputs a compact bin assignment (such as <code>13|2|4</code>) over Freefall. Local controllers handle inverse kinematics, two-finger contact checks, and single-frame grasp recovery at 240 Hz in Isaac Sim.</td>
-</tr>
-</table>
-
-## Open questions
-
-Looking across control interfaces and failure modes points to three open research directions:
-
-- **Streaming inference & real-time latency.** Most high-scoring setups pause physics between turns. Under 1× wall-clock time ([skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/README.md), [RoboClock](https://x.com/YujieZhao455906/status/2133299327309382015), [moving-conveyor trials](https://x.com/ChaoYuTHU/status/2132852964607844609)), 0.7–1.5 s action round trips cause dynamic tasks to fail. How should interfaces support continuous streaming actions, lookahead verification, and mid-motion preemption?
-- **Where to draw the System 2 / System 0 boundary.** Direct GUI/joint control struggles with contact-rich insertion and multi-finger dexterity ([UR3 pausing on contact](https://www.xiaohongshu.com/explore/6b2365d4000000000d039117), [pure-Skydive dexterous-hand failure](https://x.com/HaoZhe1451/status/2132894316800647406)), whereas pairing Skydive with a high-frequency tactile or locomotion specialist ([Sharpa CraftNet](https://x.com/SharpaRobotics/status/2133430460466463146), [BiGym 2.0](https://x.com/Nag1ovo/status/2133007888306049083)) solves much harder physical tasks. What minimal intermediate representation—waypoints, reference trajectories, semantic goals, or skill triggers—generalizes best across embodiments?
-- **Reproducible, latency-honest evaluation.** Community clips mix paused and real-time clocks, cherry-picked takes, iterative prompt edits, and hidden scripted skills. How can we standardize latency-aligned benchmarks ([RoboClock](https://github.com/roboclockai/roboclock), [RUABench](https://github.com/RLinf/RUABench), [robo-panda](https://github.com/vegetabledogzy/robo-panda)) so general computer-use agents and specialist VLAs/RUAs are compared fairly?
-
 ## Notable demos
 
-Eighteen curated, non-redundant demos selected from hundreds of community recordings—spanning early viral milestones, hierarchical tactile control, diverse hardware skills, mobile humanoids, long-horizon simulation, and real-time failure limits. (Demos already featured in [Control interfaces](#control-interfaces), such as Nikhil Abraham’s dual-arm gift box and RoboTwin 2.0, are not repeated here.)
+Eighteen curated, non-redundant demos selected from hundreds of community recordings—spanning early viral milestones, hierarchical tactile control, diverse hardware skills, mobile humanoids, long-horizon simulation, and real-time failure limits. (Demos covered in [Control interfaces](#control-interfaces), such as Nikhil Abraham’s dual-arm gift box and RoboTwin 2.0, are not repeated here.)
 
 ### Early and viral pioneers
 
@@ -229,6 +144,83 @@ Eighteen curated, non-redundant demos selected from hundreds of community record
 - **[LambdaHumanoid / Awesome-skydive-robotics](https://github.com/LambdaHumanoid/Awesome-skydive-robotics)** — Browse robot platforms, manipulation tasks, failures and recoveries.
 - **[Wanli-Lee / awesome-skydive](https://github.com/Wanli-Lee/awesome-skydive)** — Explore the robotics video index and demos from other domains.
 
+## Control interfaces
+
+Three design axes separate existing Skydive robotics setups: **who chooses the next action**, **whether physics waits for inference**, and **how much control is delegated to a local policy**.
+
+| Interface | What the agent submits | Physics timing | Example |
+| --- | --- | --- | --- |
+| GUI controls | Button clicks, held keys or 3D drags mapped to predefined motions | Live (typical) | Browser controls · RoboTwin 2.0 |
+| Single commands | One turn-blocking instruction that may span many motion steps | Paused between turns | Skydive Robot Harness |
+| Asynchronous protocol | Non-blocking JSON commands over WebRTC with lookahead and cancellation | Real time (~1×) | RoboParty · skydive-RUA |
+| Code as Policies | Python programs with variables, loops and conditional logic | Paused (sim) / Live (real) | SkyRUA |
+| Hybrid interface | Pixel-to-3D depth queries, registered primitives and hotkeys | Live video (15 Hz) | PyRUA-Skydive |
+| Hierarchical delegation | High-level visual assignments, targets or trajectories to a specialist controller | Decoupled fast loop | Embodive · Sharpa CraftNet |
+
+### GUI · Buttons, keys and direct manipulation
+
+Skydive operates a visual control panel. Designers control both granularity and interaction style—from discrete step buttons and keystrokes ([GUMI](https://showlab.github.io/Show-Harness/)) to continuous hold-to-move `WASD` + mouse teleoperation ([Most Robotic](https://x.com/lucyjcai/status/2133300419321561531)) and 3D drag / point-cloud handles ([robo-panda](https://github.com/vegetabledogzy/robo-panda), [LIBERO point-cloud dragging](https://www.xiaohongshu.com/explore/6b22a695000000000f0310f0)). The following demos do not identify their interfaces as GUMI.
+
+<table>
+<tr>
+<td width="32%"><a href="https://x.com/nikhilabm/status/2132725993974743377"><img src="assets/christmas-box.jpg" alt="Two arms packing a gift box" width="320"></a></td>
+<td><a href="https://x.com/nikhilabm/status/2132725993974743377"><strong>Browser controls · Nikhil Abraham</strong></a><br>Hardware. Skydive clicks browser controls to pack a Christmas gift box with two arms. The author reports a correction during packing.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/PLUS_W8VE/status/2132810554477867477"><img src="assets/robotwin-keyboard.jpg" alt="Multiple camera views of the simulated arms" width="320"></a></td>
+<td><a href="https://x.com/PLUS_W8VE/status/2132810554477867477"><strong>Keyboard control · RoboTwin 2.0</strong></a><br>Simulation. Jiawei Wang maps keys to two arms. The clips show successful stacking and cup placement. The drawer clip ends with the cube still outside, and the author reports other failed attempts.</td>
+</tr>
+</table>
+
+### Single commands · One turn-blocking instruction
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/by-luckk/skydive-robot-harness"><img src="assets/skydive-robot-harness.jpg" alt="ARX X5 arms and three camera views" width="320"></a></td>
+<td><a href="https://github.com/by-luckk/skydive-robot-harness"><strong>Skydive Robot Harness · RoboDojo</strong></a><br>Skydive reads three RGB views and types one command. The controller can execute many simulation steps before returning updated images and robot state. Physics pauses between submissions. The latest release expands replays to all 54 RoboDojo tasks and adds a printable ChArUco camera calibration kit.</td>
+</tr>
+</table>
+
+### Asynchronous protocol · Non-blocking commands over WebRTC
+
+Rather than automating a desktop browser, protocol bridges feed rendered camera panels directly over WebRTC and accept structured commands while simulation time keeps advancing. Unofficial [Freefall](https://github.com/colonelpanic8/freefall)-based bridges explore similar headless loops.
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/Roboparty/skydive-RUA"><img src="assets/roboparty-six-lifts.jpg" alt="Six synchronized RoboDojo pickup trials showing final lift heights" width="320"></a></td>
+<td><a href="https://github.com/Roboparty/skydive-RUA"><strong>RoboParty · skydive-RUA</strong></a><br>A Go WebRTC daemon (<code>ruad</code>, targeting 24 fps H.264) streams camera panels directly to Skydive and receives JSON commands over the data channel while RoboDojo runs at <strong>0.996× real time</strong> without pausing. Supports one-step endpoint lookahead verification and mid-motion action cancellation when goals change.</td>
+</tr>
+</table>
+
+### Code as Policies · Python programs
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/HexaFuture/SkyRUA"><img src="assets/skyrua-parallel.jpg" alt="Two RoboDojo episodes beside a Python editor" width="320"></a></td>
+<td><a href="https://github.com/HexaFuture/SkyRUA"><strong>SkyRUA · RoboDojo &amp; real arms</strong></a><br>Skydive writes Python in a browser. A program can call several robot functions, query depth-based <code>to_world</code> coordinates, and retain variables across submissions. In simulation, physics pauses while the agent writes code; the latest release also drives physical dual AgileX PiPER-X arms and a Franka Research 3 live.<br><b>Variants</b> · <a href="https://www.xiaohongshu.com/explore/6b22a3db000000000202e640">ThreadRUA</a> assigns each arm its own Python session so Skydive can draft the next move while the other arm retreats; <a href="https://github.com/arpitg1304/armature">Armature</a> lets Skydive submit a full 57-step motion plan in one turn.</td>
+</tr>
+</table>
+
+### Hybrid interface · Pixel queries, commands and hotkeys
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive"><img src="assets/pyrua-skydive.jpg" alt="PyRUA multi-camera video feed" width="320"></a></td>
+<td><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive"><strong>PyRUA-Skydive · LIBERO, RoboDojo and RoboCasa365</strong></a><br>The bridge streams multiple camera views at 15 Hz. The agent combines three input modes across turns.<br><b>Click</b> · Query a pixel’s 3D surface position using camera depth. The arm stays still.<br><b>Text</b> · Call one registered primitive, such as <code>move_to</code>, then inspect the result. A second call in the same message is rejected.<br><b>Hotkey</b> · Press <code>S</code> to read state or <code>E</code> / <code>D</code> to open / close the right gripper. <a href="https://github.com/DAGroup-PKU/PyRUA-Lean/blob/80838c818d8cadf0ca5f4cd409378ab053e77a33/docs/skydive/RECIPE.md">Action mapping</a> · A <a href="https://x.com/zhoudaquan21/status/2133024259069083917">hardware test</a> completes a pen-in-holder task in 28.2 s (vs. 30 s for PyRUA-Coder 1.0 on the same primitives).</td>
+</tr>
+</table>
+
+### Hierarchical delegation · High-level agent to specialist policy
+
+Instead of commanding end-effector steps directly, Skydive acts as a high-level visual planner ("System 2") that sends semantic assignments, goals, or reference trajectories to a fast local controller ("System 0/1"). See also [Sharpa CraftNet](#hierarchical-control-with-specialist-policies) (100 Hz tactile hand) and [BiGym 2.0](#mobile-manipulation-and-humanoids) (GR00T-WBC locomotion) in Notable demos.
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/AnAQwQ/Embodive"><img src="assets/embodive.jpg" alt="AgiBot G1 dual-arm sorting view with head, wrist and external cameras" width="320"></a></td>
+<td><a href="https://github.com/AnAQwQ/Embodive"><strong>Embodive · AgiBot G1 &amp; ARX X5</strong></a><br>Skydive sees a single image and a sorting rule and outputs a compact bin assignment (such as <code>13|2|4</code>) over Freefall. Local controllers handle inverse kinematics, two-finger contact checks, and single-frame grasp recovery at 240 Hz in Isaac Sim.</td>
+</tr>
+</table>
+
 ## Related research
 
 ### Streaming RUA
@@ -284,6 +276,14 @@ Eighteen curated, non-redundant demos selected from hundreds of community record
 </table>
 
 - **Related infrastructure & benchmarks:** [Freefall](https://github.com/colonelpanic8/freefall) (unofficial Skydive protocol client used by several headless robotics bridges) · [BiGym 2.0](https://arxiv.org/abs/2610.07594) (walking Unitree G1 household benchmark with VR demos, coding-agent rollouts, and `bigym-teleop` browser controls) · [An Unexpected Robot Policy](https://arxiv.org/abs/2609.24170) (analysis of VLM failures across 42 RoboDojo tasks).
+
+## Open questions
+
+Looking across the benchmarks, demos, control interfaces, and related research above points to three open directions:
+
+- **Streaming inference & real-time latency.** Most high-scoring setups pause physics between turns. Under 1× wall-clock time ([skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/README.md), [RoboClock](https://x.com/YujieZhao455906/status/2133299327309382015), [moving-conveyor trials](https://x.com/ChaoYuTHU/status/2132852964607844609)), 0.7–1.5 s action round trips cause dynamic tasks to fail. How should interfaces support continuous streaming actions, lookahead verification, and mid-motion preemption?
+- **Where to draw the System 2 / System 0 boundary.** Direct GUI/joint control struggles with contact-rich insertion and multi-finger dexterity ([UR3 pausing on contact](https://www.xiaohongshu.com/explore/6b2365d4000000000d039117), [pure-Skydive dexterous-hand failure](https://x.com/HaoZhe1451/status/2132894316800647406)), whereas pairing Skydive with a high-frequency tactile or locomotion specialist ([Sharpa CraftNet](https://x.com/SharpaRobotics/status/2133430460466463146), [BiGym 2.0](https://x.com/Nag1ovo/status/2133007888306049083)) solves much harder physical tasks. What minimal intermediate representation—waypoints, reference trajectories, semantic goals, or skill triggers—generalizes best across embodiments?
+- **Reproducible, latency-honest evaluation.** Community clips mix paused and real-time clocks, cherry-picked takes, iterative prompt edits, and hidden scripted skills. How can we standardize latency-aligned benchmarks ([RoboClock](https://github.com/roboclockai/roboclock), [RUABench](https://github.com/RLinf/RUABench), [robo-panda](https://github.com/vegetabledogzy/robo-panda)) so general computer-use agents and specialist VLAs/RUAs are compared fairly?
 
 ---
 
