@@ -5,7 +5,7 @@ A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) 
 - **Curated, not exhaustive.** Hundreds of community recordings now test similar pick-and-place setups. This list keeps only non-redundant examples with distinct capabilities, embodiments, or failure modes—browse [More demos](#more-demos) for full catalogs.
 - **Control interfaces & open questions.** Entries are grouped by the **control interface between the agent and the robot** and paired with [open questions](#open-questions) to compare design trade-offs and highlight open problems.
 
-[Benchmark results](#benchmark-results) · [Control interfaces](#control-interfaces) · [Open questions](#open-questions) · [Early demos](#early-demos) · [More demos](#more-demos) · [Related research](#related-research)
+[Benchmark results](#benchmark-results) · [Control interfaces](#control-interfaces) · [Open questions](#open-questions) · [Notable demos](#notable-demos) · [More demos](#more-demos) · [Related research](#related-research)
 
 ## Benchmark results
 
@@ -119,18 +119,109 @@ Looking across control interfaces and failure modes points to four open research
 - **3D spatial grounding from 2D streams.** Depth ambiguity in 2D RGB panels is the most common cause of missed grasps and premature stops on hardware. How do lightweight click-to-depth queries ([PyRUA](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive), [SkyRUA](https://github.com/HexaFuture/SkyRUA)), visual target cues, and 3D point-cloud drag UIs trade off generality against millimeter accuracy?
 - **Reproducible, latency-honest evaluation.** Community clips mix paused and real-time clocks, cherry-picked takes, iterative prompt edits, and hidden scripted skills. How can we standardize latency-aligned benchmarks ([RoboClock](https://github.com/roboclockai/roboclock), [RUABench](https://github.com/RLinf/RUABench), [robo-panda](https://github.com/vegetabledogzy/robo-panda)) so general computer-use agents and specialist VLAs/RUAs are compared fairly?
 
-## Early demos
+## Notable demos
 
-These clips highlight robot behavior. The available descriptions do not fully specify the underlying action interface.
+Eighteen curated, non-redundant demos selected from hundreds of community recordings—spanning early viral milestones, hierarchical tactile control, diverse hardware skills, mobile humanoids, long-horizon simulation, and real-time failure limits. (Demos already featured in [Control interfaces](#control-interfaces), such as Nikhil Abraham’s dual-arm gift box and RoboTwin 2.0, are not repeated here.)
+
+### Early and viral pioneers
 
 <table>
 <tr>
 <td width="32%"><a href="https://x.com/joshgruenstein/status/2132690652102037679"><img src="assets/sonny-block.jpg" alt="A gripper holding an orange block over a box" width="320"></a></td>
-<td><a href="https://x.com/joshgruenstein/status/2132690652102037679"><strong>Tutor Intelligence · Voice-guided pick and place</strong></a><br>Hardware. Josh Gruenstein gives a spoken instruction. Skydive uses four camera views to guide the robot as it drops an orange block into a cardboard box.</td>
+<td><a href="https://x.com/joshgruenstein/status/2132690652102037679"><strong>Tutor Intelligence · Voice-guided pick and place</strong></a><br>Hardware. One of the earliest viral hardware demos. Josh Gruenstein gives a spoken instruction; Skydive uses four camera views to guide the robot and drop an orange block into a cardboard box on the first attempt (~66 s).</td>
 </tr>
 <tr>
 <td width="32%"><a href="https://x.com/aravindr93/status/2132662449820336511"><img src="assets/panda-redirect.jpg" alt="Simulated arm switching from a red block to a yellow one" width="320"></a></td>
-<td><a href="https://x.com/aravindr93/status/2132662449820336511"><strong>Panda Bench · Changing the target mid-grasp</strong></a><br>Simulation. At 01:17, the operator asks for yellow while the arm holds red. The arm puts the red block down and adds the yellow one to the tower.</td>
+<td><a href="https://x.com/aravindr93/status/2132662449820336511"><strong>Panda Bench · Changing the target mid-grasp</strong></a><br>Simulation. Early demonstration of live voice redirection by Aravind Rajeswaran. At 01:17, the operator asks for yellow while the arm holds red; the arm sets the red block down and adds the yellow one to the tower.</td>
+</tr>
+</table>
+
+### Hierarchical control with specialist policies
+
+<table>
+<tr>
+<td width="32%"><a href="https://x.com/SharpaRobotics/status/2133430460466463146"><img src="assets/sharpa-upright.jpg" alt="Simulation and real-world Franka arm with Sharpa dexterous hand standing a pin upright" width="320"></a></td>
+<td><a href="https://x.com/SharpaRobotics/status/2133430460466463146"><strong>Sharpa CraftNet (System 0) + Franka · Standing a pin upright</strong></a><br>Hardware &amp; simulation (1× split screen). Skydive provides high-level guidance while Sharpa’s CraftNet (System 0) runs high-frequency tactile control on a 22-DoF dexterous hand mounted on a Franka arm, rotating a small pin upright in seconds in both simulation and the real world.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://www.xiaohongshu.com/explore/6b225e21000000001203db66"><img src="assets/s0-bulb.jpg" alt="Simulated dexterous hand holding a light bulb next to a socket" width="320"></a></td>
+<td><a href="https://www.xiaohongshu.com/explore/6b225e21000000001203db66"><strong>S0 Dexterous Hand · Screwing a bulb and hammering a nail</strong></a><br>Simulation. liang heng has Skydive set wrist and object reference trajectories through a browser panel while a low-level S0 controller coordinates the simulated hand’s 20 degrees of freedom for contact-rich tool use.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/hongyu39608/status/2133234380944572841"><img src="assets/lavira-tabletop.jpg" alt="Physical robot arm reaching for a green starfruit among cluttered objects" width="320"></a></td>
+<td><a href="https://x.com/hongyu39608/status/2133234380944572841"><strong>LaViRA + Skydive · Selecting objects on a crowded table</strong></a><br>Hardware. Hongyu Ding pairs Skydive with LaViRA on a physical arm to locate and reach for a requested green starfruit among cluttered colorful objects.</td>
+</tr>
+</table>
+
+### Diverse real-world manipulation
+
+<table>
+<tr>
+<td width="32%"><a href="https://x.com/lucyjcai/status/2133300419321561531"><img src="assets/lucy-arm.jpg" alt="Physical robot arm sweeping blue pieces across a wooden table" width="320"></a></td>
+<td><a href="https://x.com/lucyjcai/status/2133300419321561531"><strong>Most Robotic · Whiteboard writing, sweeping and box closing</strong></a><br>Hardware. Lucy Cai gives spoken instructions while Skydive holds <code>WASD</code> keys and moves the mouse continuously to write on a whiteboard, sweep pieces with a tool, and close a box. A <a href="https://x.com/lucyjcai/status/2133300421326446936">follow-up clip</a> places a drink in a tray and nods on request.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/runtimesi/status/2132733325467082883"><img src="assets/runtime-trunk.jpg" alt="Robot arm drawing an elephant trunk on paper" width="320"></a></td>
+<td><a href="https://x.com/runtimesi/status/2132733325467082883"><strong>Runtime · Drawing an elephant’s trunk with visual feedback</strong></a><br>Hardware. Non-prehensile trajectory control: the physical arm takes 106 s to draw and refine an elephant’s trunk on paper using live visual feedback, compared side by side against other controllers.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://www.xiaohongshu.com/explore/6b22cee7000000001203cbd4"><img src="assets/mesh-basket-tilt.jpg" alt="Three side-by-side hardware trials showing basket tilting and clearing tape" width="320"></a></td>
+<td><a href="https://www.xiaohongshu.com/explore/6b22cee7000000001203cbd4"><strong>Emergent workarounds · Tilting a mesh basket and clearing tape</strong></a><br>Hardware. When the gripper cannot fit inside a black mesh basket, Skydive adapts by lifting and tilting the entire basket over a white one; in a second task, it moves an obstructing roll of tape aside before reaching for a screw.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/xiang_rou67389/status/2132892583198347608"><img src="assets/so101-paper-transfer.jpg" alt="Low-cost SO-101 arm lifting a crumpled paper ball between two dishes" width="320"></a></td>
+<td><a href="https://x.com/xiang_rou67389/status/2132892583198347608"><strong>SO-101 · Direct servo control and recovery after two misses</strong></a><br>Hardware. Low-cost open-source arm driven via six joint sliders without ROS 2. After two missed grasps, Skydive adjusts and moves a crumpled paper ball between two dishes (5× playback; also on <a href="https://www.xiaohongshu.com/explore/6b21d458000000000902d992">Xiaohongshu</a>).</td>
+</tr>
+</table>
+
+### Mobile manipulation and humanoids
+
+<table>
+<tr>
+<td width="32%"><a href="https://www.xiaohongshu.com/explore/6b215b53000000000401aeea"><img src="assets/mobile-dual-arm.jpg" alt="Wheeled dual-arm robot operating in a home environment" width="320"></a></td>
+<td><a href="https://www.xiaohongshu.com/explore/6b215b53000000000401aeea"><strong>Home mobile dual-arm · Coordinating base, torso and both arms</strong></a><br>Hardware. Widely shared demo (3白) coordinating a wheeled base, torso, and two arms with Skydive in a home environment. The author notes network latency and dual-arm inverse kinematics issues.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/make_robot_go/status/2133093693548539976"><img src="assets/voxel-sorting.jpg" alt="Voxel mobile robot viewed from an office security camera and wrist views" width="320"></a></td>
+<td><a href="https://x.com/make_robot_go/status/2133093693548539976"><strong>Voxel · Trash sorting via an office security camera</strong></a><br>Hardware. Ros Shinkle’s team asks Skydive to operate Voxel through an unfamiliar control panel using an office security camera plus wrist views, navigating around a table toward waste bins (no sorting success rate reported).</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/Shi_Soul/status/2132712395860762666"><img src="assets/xie-g1.jpg" alt="Simulated Unitree G1 humanoid walking with a red bottle" width="320"></a></td>
+<td><a href="https://x.com/Shi_Soul/status/2132712395860762666"><strong>Unitree G1 · Vision-only walking and bottle delivery</strong></a><br>Simulation (Humanoid). Weiji Xie steers a simulated G1 by keyboard from video alone—no proprioception or privileged state—while a locomotion policy handles walking and IK controls the hands to deliver a bottle after several attempts.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/Nag1ovo/status/2133007888306049083"><img src="assets/bigym-g1-drawer.jpg" alt="Simulated Unitree G1 closing a kitchen drawer in BiGym 2.0" width="320"></a></td>
+<td><a href="https://x.com/Nag1ovo/status/2133007888306049083"><strong>BiGym 2.0 · 50 Hz real-time Unitree G1 closing a drawer</strong></a><br>Simulation (Humanoid). In a 50 Hz real-time simulation with frozen GR00T-WBC locomotion (<a href="https://github.com/swirl-uk/BiGym2">BiGym2</a>), Skydive uses head and dual-wrist views to walk up and close the top kitchen drawer in ~40 s at 1× speed from one instruction.</td>
+</tr>
+</table>
+
+### Long-horizon and dexterous simulation
+
+<table>
+<tr>
+<td width="32%"><a href="https://x.com/YusenTheBot/status/2132692381476753865"><img src="assets/server-assembly.jpg" alt="Simulated arm assembling a server alongside a 17-item checklist" width="320"></a></td>
+<td><a href="https://x.com/YusenTheBot/status/2132692381476753865"><strong>Server assembly · 17-step checklist and failed-boot recovery</strong></a><br>Simulation. Yusenthebot’s simulator provides preset assembly skills and a 17-check list. At 00:50 the power-on test flags a disconnected lead; Skydive fixes the connection and passes all 17 checks (also on <a href="https://www.xiaohongshu.com/explore/6b20c01f000000001203d729">Xiaohongshu</a>).</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://x.com/huxiao93612565/status/2132895861688488004"><img src="assets/piano-country-roads.jpg" alt="Two simulated ten-fingered arms playing an 88-key piano in MuJoCo" width="320"></a></td>
+<td><a href="https://x.com/huxiao93612565/status/2132895861688488004"><strong>MuJoCo 88-key piano · Playing <em>Country Roads</em> with ten fingers</strong></a><br>Simulation. xiao hu guides two simulated arms at an 88-key piano where each note sounds only when a fingertip physically depresses a key in MuJoCo (<a href="https://github.com/Hu-xiao-max/robot_skydive">code</a>).</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://www.xiaohongshu.com/explore/6b210df5000000000202ea02"><img src="assets/tangram-rizon.jpg" alt="Simulated Rizon 4s fitting colored tangram pieces into a square frame" width="320"></a></td>
+<td><a href="https://www.xiaohongshu.com/explore/6b210df5000000000202ea02"><strong>Rizon 4s · 59-minute, 983-command tangram puzzle</strong></a><br>Simulation. Long-horizon geometric planning stress test in Isaac Sim (Zane): using head/wrist views and a Python sandbox, Skydive issues 983 commands over 59 min 51 s (shown at 10×) to fit tangram pieces into a square frame.</td>
+</tr>
+</table>
+
+### Real-time and force-feedback limits
+
+<table>
+<tr>
+<td width="32%"><a href="https://x.com/ChaoYuTHU/status/2132852964607844609"><img src="assets/ruabench-timing.jpg" alt="Side-by-side comparison of paused vs real-time grasping on a moving conveyor" width="320"></a></td>
+<td><a href="https://x.com/ChaoYuTHU/status/2132852964607844609"><strong>Paused vs. real-time moving conveyor grasping</strong></a><br>Simulation. Timing comparison by Chao Yu (THU): when simulation pauses between actions, Skydive recovers a missed mug grasp via the wrist view; in real time, the moving conveyor carries the target away before commands arrive (also on <a href="https://www.xiaohongshu.com/explore/6b212a42000000000f02bc48">Xiaohongshu</a>; motivated <a href="https://github.com/RLinf/RUABench">RUABench</a>).</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://www.xiaohongshu.com/explore/6b2365d4000000000d039117"><img src="assets/ur3-charger.jpg" alt="Physical UR3 robot arm aligning a charger plug with a power strip" width="320"></a></td>
+<td><a href="https://www.xiaohongshu.com/explore/6b2365d4000000000d039117"><strong>UR3 charger insertion · Pausing on contact without force feedback</strong></a><br>Hardware. A physical UR3 aligns a charger with a power strip, then pauses upon contact because the visual panel provides no force feedback, asking a human operator to complete the final centimetre—highlighting why contact-rich tasks motivate tactile System 0 policies like Sharpa CraftNet.</td>
 </tr>
 </table>
 
