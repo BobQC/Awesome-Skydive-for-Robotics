@@ -13,15 +13,23 @@ A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) 
 
 | Project | Reported outcome | How to read it |
 | --- | --- | --- |
-| [Skydive Robot Harness](https://github.com/by-luckk/skydive-robot-harness/blob/38cf8546ccc0cbb56b8152f796c116f6b2fcf8cb/RESULTS.md) | **2/10** first attempts · **7/10** retests (735/1,000 points) | Same ten tasks, seed 0 and layout 0. Prompts and tools changed. Each retest is the latest completed run for that task. [All 21 completed runs](https://github.com/by-luckk/skydive-robot-harness/blob/38cf8546ccc0cbb56b8152f796c116f6b2fcf8cb/reference/history.csv) |
-| [Skydive Robot Harness · Extended gallery](https://github.com/by-luckk/skydive-robot-harness/blob/38cf8546ccc0cbb56b8152f796c116f6b2fcf8cb/README.md) | **8 of 24 tasks** solved at least once | The [gallery](https://by-luckk.github.io/skydive-robot-harness/) shows a successful replay when available. Attempts and layouts vary. This overlaps the ten-task suite. |
-| [SkyRUA](https://github.com/HexaFuture/SkyRUA/blob/4c8f20d9cdb4d613744b767376524b624034990c/README.md) | **100 points each** on two episodes | Uncover blocks in color order (388 steps) and arrange digits into the largest number (506 steps). Both ran side by side. The release gives no repeated-trial success rate. |
+| [Skydive Robot Harness](https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/RESULTS.md) | **2/10** first attempts · **7/10** retests (735/1,000 points) | Same ten tasks, seed 0 and layout 0; physics pauses between commands. Prompts and tools changed. Each retest is the latest completed run for that task. [All 21 completed runs](https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/reference/history.csv) |
+| [Skydive Robot Harness · Extended gallery](https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/README.md) | **15 of 54 tasks** solved at least once | The [gallery](https://by-luckk.github.io/skydive-robot-harness/) covers all 54 RoboDojo task IDs (including 12 named random variants) and shows a successful replay when available. Attempts and layouts vary. Overlaps the ten-task suite. |
+| [SkyRUA](https://github.com/HexaFuture/SkyRUA/blob/4e645c2995daa5862994604f36272e7dbb63813b/README.md) | **100 points each** on two parallel episodes | Uncover blocks in color order (388 steps) and arrange digits into the largest number (506 steps), with simulation paused while writing code. No repeated-trial success rate. (A second three-task video in the repo uses a different agent.) |
+| [RoboParty · skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/README.md) | **2/6** JSON · **1/6** Buttons (`general_pickup`, **0.996×** real time) | Six paired layouts with **no pauses for inference**. All six JSON runs lifted targets ≥87.8 mm (median **98.47 mm**; scissors stopped 0.17 mm short of 100 mm). Decision P50/P90: 688/965 ms. DeepSeek-V4.1-Flash scored 0/6 on both interfaces. |
+
+### RoboClock
+
+| Project | Reported outcome | How to read it |
+| --- | --- | --- |
+| [RoboClock · Real-time browser eval](https://x.com/YujieZhao455906/status/2133299327309382015) | **21/120 (17.5%)** real-time trials passed | Dual ARX X5 arms controlled via [RoboClock browser controls](https://github.com/roboclockai/roboclock/blob/4f569d564393a7624eeba1c18bbf493f289e647e/README.md) on time-critical tasks (e.g., rolling egg, stove, boxing target). Interactive browser preview settings differ from the [standard leaderboard](https://arxiv.org/abs/2611.32233) (where Easy LTSR peaks at 8.3% for fine-tuned π0.5 and 8.2% for Gemini 4 Argon). |
 
 <details>
-<summary>Other experiments · RoboParty development runs</summary>
+<summary>Other experiments · Development runs and custom tasks</summary>
 
-- [MuJoCo button pressing](https://github.com/Roboparty/skydive-RUA/blob/e83f312e065705866d4c7bf050e8a60a0e02765f/docs/transport.md) · **3/9** attempts passed across two layouts and several software revisions. Five had video or session failures. One stalled after pressing yellow.
-- [RP1 bottle transfer](https://github.com/Roboparty/skydive-RUA/blob/e83f312e065705866d4c7bf050e8a60a0e02765f/README.md#research-context) · **1/7** with a grasp routine and **0/1** with direct commands. Prompts differed, so the results cannot isolate the effect of the routine.
+- [RoboParty · MuJoCo button pressing](https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/transport.md#development-evidence) · **3/9** attempts passed across two layouts and several software revisions (including a mid-motion redirect from red/blue to yellow/green). Five had video or session failures. One stalled after pressing yellow.
+- [RoboParty · RP1 bottle transfer](https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/transport.md#earlier-rp1-experiment) · **1/7** with a grasp routine and **0/1** with direct commands. Prompts differed, so the results cannot isolate the effect of the routine.
+- [Embodive · AgiBot G1 sorting & RoboDojo X5](https://github.com/AnAQwQ/Embodive/blob/b45a647cb11dbb43279af86cb9ede386b54b34a5/README.md#experiments) · Via the unofficial Freefall client with local motion planning: **2/2** first replies correct (8/8 blocks placed) on native G1 head RGB, **2/8 → 8/8** with single-frame offset correction, and **4/6** lifted on RoboDojo `general_pickup` (authors note the X5 trials are not paired with `skydive-RUA`).
 
 </details>
 
