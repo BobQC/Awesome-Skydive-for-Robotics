@@ -1,8 +1,11 @@
 # Awesome Skydive for Robotics
 
-A curated guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) for robot manipulation. Entries are primarily grouped by the **control interface between the agent and the robot** to highlight different design choices and identify opportunities for future research.
+A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) for robot manipulation. Rather than cataloging every repetitive tabletop clip, this guide selects distinct benchmarks, control interfaces, and representative demos to identify opportunities for future research.
 
-[Benchmark results](#benchmark-results) · [Control interfaces](#control-interfaces) · [Early demos](#early-demos) · [More demos](#more-demos) · [Related research](#related-research)
+- **Curated, not exhaustive.** Hundreds of community recordings now test similar pick-and-place setups. This list keeps only non-redundant examples with distinct capabilities, embodiments, or failure modes—browse [More demos](#more-demos) for full catalogs.
+- **Control interfaces & open questions.** Entries are grouped by the **control interface between the agent and the robot** and paired with [open research questions](#open-question) to compare design trade-offs and highlight open problems.
+
+[Benchmark results](#benchmark-results) · [Control interfaces](#control-interfaces) · [Open question](#open-question) · [Early demos](#early-demos) · [More demos](#more-demos) · [Related research](#related-research)
 
 ## Benchmark results
 
