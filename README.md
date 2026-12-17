@@ -237,9 +237,19 @@ Eighteen curated, non-redundant demos selected from hundreds of community record
 <table>
 <tr>
 <td width="32%"><a href="https://github.com/synsis/StreamRUA"><img src="assets/stream.png" alt="StreamRUA architecture" width="320"></a></td>
-<td><a href="https://github.com/synsis/StreamRUA"><strong>StreamRUA · Full-Duplex Streaming Robot-Use Agents</strong></a><br>The controller starts executing individual commands while the model generates subsequent lines. It can revise targets using fresh observations. The reported LIBERO-PRO result of 51/80 uses DeepSeek-V4.1-Flash-1214.</td>
+<td><a href="https://github.com/synsis/StreamRUA"><strong>StreamRUA · Full-Duplex Streaming Robot-Use Agents</strong></a><br>Dispatches typed DSL lines immediately on newline with commit-time 3D checks, silent JIT pose re-binding, and mid-stream <code>aclose()</code> preemption. With DeepSeek-V4.1-Flash-1214, v1.0.0 reports <strong>51/80 (63.8%)</strong> on LIBERO-PRO (25.7 s mean wall-clock), <strong>23/25 (92.0%)</strong> on RoboSuite 1.5, <strong>9/12 (75.0%)</strong> on pure-RGB dual-arm RoboDojo, and <strong>70.0%</strong> under 20 Hz human overrides (0.41 s dispatch), alongside transfer runs on GPT-6.3-Astra.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Duplex"><img src="assets/pyrua-duplex.png" alt="PyRUA-Duplex streaming execution and mid-motion preemption timeline" width="320"></a></td>
+<td><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Duplex"><strong>PyRUA-Duplex · Skydive-Style Full-Duplex Streaming Harness</strong></a><br>Runs complete Python statements while PyRUA-Coder 1.0 is still decoding, prefetches SAM 3 asynchronously, tracks moving targets via 5 Hz RGB-D visual servo, and supports 0.2 ms mid-flight preemption and hand-intrusion safety halts. Cuts mean 10-task RoboDojo policy time from 121.9 s to <strong>83.6 s (1.46×)</strong> at <strong>81/100</strong> success, and lifts dynamic LIBERO-MAX from 158/240 to <strong>172/240</strong>. <a href="https://dagroup-pku.github.io/pyrua-duplex/">Project page</a></td>
+</tr>
+<tr>
+<td width="32%"><a href="https://github.com/OpenDCAI/Robodive"><img src="assets/robodive.svg" alt="Robodive three-clock full-duplex streaming architecture" width="320"></a></td>
+<td><a href="https://github.com/OpenDCAI/Robodive"><strong>Robodive · Three-Clock Full-Duplex Streaming Harness</strong></a><br>Decouples cloud SSE planning (0.4–1.3 Hz), local SAM 3 RGB-D tracking (5–30 Hz), and <em>C</em><sup>2</sup> trajectory blending (50–100 Hz) with &lt;2 ms mid-air abort and zero simulator oracle. With GPT-6.2 Astra: <strong>33/40</strong> Base LIBERO, <strong>19/28</strong> LIBERO-Plus, <strong>100/160</strong> LIBERO-Pro, <strong>17/32</strong> RoboTwin 2.0, and <strong>9/32</strong> RoboDojo. <a href="https://robodives.github.io/">Project page</a></td>
 </tr>
 </table>
+
+- **Related real-time & speculative RUA papers:** [SpecRUA](https://arxiv.org/abs/2612.14929) (speculative perception and action overlap) · [Fast-RUA](https://arxiv.org/abs/2612.06021) & [FlashRUA](https://arxiv.org/abs/2612.13580) (low-latency real-time RUA post-training) · [PyRUA-Coder 1.0](https://arxiv.org/abs/2612.17172) (27B coding-based RUA).
 
 ### GUI4RUA
 
@@ -250,8 +260,34 @@ Eighteen curated, non-redundant demos selected from hundreds of community record
 </tr>
 </table>
 
+### Time-sensitive benchmarks
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/roboclockai/roboclock"><img src="assets/roboclock.jpg" alt="RoboClock overview across five domains and three temporal constraints" width="320"></a></td>
+<td><a href="https://github.com/roboclockai/roboclock"><strong>RoboClock · Time-Aware Robotic Intelligence Benchmark</strong></a><br>60 time-critical dual-ARX-X5 manipulation tasks across laboratory, healthcare, household, industry, and sports domains testing temporal windows, event-reactive deadlines, and throughput under latency-aligned evaluation (<code>LTSR</code>), with real-time browser controls for computer-use agents. <a href="https://arxiv.org/abs/2611.32233">Paper</a> · <a href="https://roboclockai.github.io/">Webpage</a></td>
+</tr>
+</table>
+
+- **[RUABench](https://github.com/RLinf/RUABench)** — 65 time-sensitive cross-embodiment manipulation tasks (73 evaluation units) in Isaac Sim 5.1 / Isaac Lab spanning single-arm, bimanual gripper, FR3 + 22-DoF Sharpa dexterous hand, and bimanual dexterous hands across four timing regimes (`offline`, `0.125×`, `0.25×`, and `1.0×` real time).
+
+### Open-source Skydive-style loops and GUI benchmarks
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/TianyuCodings/NanoSkydive"><img src="assets/nanoskydive.png" alt="NanoSkydive running desktop, browser and MuJoCo robot tasks" width="320"></a></td>
+<td><a href="https://github.com/TianyuCodings/NanoSkydive"><strong>NanoSkydive · Minimal Open Reproduction</strong></a><br>~900-line Python implementation of Skydive’s streaming observe–decide–act loop behind any OpenAI-compatible vision endpoint, shipping with macOS/Linux desktop, browser, and MuJoCo robot manipulation environments.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://github.com/vegetabledogzy/robo-panda"><img src="assets/robo-panda.jpg" alt="Four parallel MuJoCo browser environments in robo-panda" width="320"></a></td>
+<td><a href="https://github.com/vegetabledogzy/robo-panda"><strong>robo-panda · MuJoCo Benchmark for GUI Agents</strong></a><br>48 blind MuJoCo manipulation tasks with 1–16 parallel browser workers, comparing drag vs. XYZ jog panels across Panda, UR5e, and simulated dexterous hands.</td>
+</tr>
+</table>
+
+- **Related infrastructure & benchmarks:** [Freefall](https://github.com/colonelpanic8/freefall) (unofficial Skydive protocol client used by several headless robotics bridges) · [BiGym 2.0](https://arxiv.org/abs/2610.07594) (walking Unitree G1 household benchmark with VR demos, coding-agent rollouts, and `bigym-teleop` browser controls) · [An Unexpected Robot Policy](https://arxiv.org/abs/2609.24170) (analysis of VLM failures across 42 RoboDojo tasks).
+
 ---
 
-**Source snapshots · 2026-12-16**  
-Thumbnails and notes · [LambdaHumanoid@35d1d2a](https://github.com/LambdaHumanoid/Awesome-skydive-robotics/tree/35d1d2a87a60c511defb6dbed8b74ada828d9a45) · Additional notes · [Wanli-Lee@3013711](https://github.com/Wanli-Lee/awesome-skydive/tree/30137115d68fc139f4ad23fbf1b0d53c5da40e98)  
-Research figures · [StreamRUA@44da7d7](https://github.com/synsis/StreamRUA/blob/44da7d77edd74277584b2ec80e916de5c1893bbc/paper/figures/arch_diagram.png) · [Show-Harness poster](https://showlab.github.io/Show-Harness/assets/videos/posters/_main.jpg)
+**Source snapshots · 2026-12-17**  
+Thumbnails and notes · [LambdaHumanoid@679fc9e](https://github.com/LambdaHumanoid/Awesome-skydive-robotics/tree/679fc9eae11a0d9f5ff479b421215b27a0bd4ead) · Additional notes · [Wanli-Lee@1a20aa8](https://github.com/Wanli-Lee/awesome-skydive/tree/1a20aa84c22be940c58708c1d03a0d75c8cc5d8c)  
+Interface & research figures · [Embodive@b45a647](https://github.com/AnAQwQ/Embodive/blob/b45a647cb11dbb43279af86cb9ede386b54b34a5/media/g1_head.jpg) · [StreamRUA@449cc38](https://github.com/synsis/StreamRUA/blob/449cc3846a3046a8a8fb07722f4a8d8e5a4aecef/paper/figures/arch_diagram.png) · [PyRUA-Duplex@344d049](https://github.com/DAGroup-PKU/PyRUA-Lean/blob/344d04922c56a0d6cbfe0c7b3aefc61a857ea0e0/assets/duplex/architecture_timeline.png) · [Robodive@86b6f09](https://github.com/OpenDCAI/Robodive/blob/86b6f09d9f0fffb895a50785054b2e6a49805a0c/assets/system_architecture.svg) · [RoboClock@4f569d5](https://github.com/roboclockai/roboclock/blob/4f569d564393a7624eeba1c18bbf493f289e647e/docs/images/readme/overview.png) · [NanoSkydive@2b945f0](https://github.com/TianyuCodings/NanoSkydive/blob/2b945f06a3acd4b567d4beb5f7590cbd526807ac/assets/promo-poster.png) · [robo-panda@6952f4c](https://github.com/vegetabledogzy/robo-panda/blob/6952f4c2d143b322d68b7aeb85e13663f18c0066/media/readme/parallel.jpg) · [Show-Harness poster](https://showlab.github.io/Show-Harness/assets/videos/posters/_main.jpg)
