@@ -3,7 +3,7 @@
 A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) for robot manipulation—bringing together quantitative benchmarks, categorized demos, interface analysis, and research directions in one place.
 
 - **Curated and categorized.** Rather than cataloging every repetitive tabletop clip, we hand-pick quantitative [benchmark results](#benchmark-results) alongside diverse [notable demos](#notable-demos) grouped by distinct characteristics—early viral milestones, hierarchical tactile control, real-world skills, mobile humanoids, long-horizon simulation, and failure limits—with full community catalogs linked in [More demos](#more-demos).
-- **Clarifying the landscape for future research.** Beyond showcasing clips, this guide analyzes [control interfaces](#control-interfaces), tracks [related research](#related-research) (streaming RUAs, time-sensitive benchmarks, and open-source loops), and highlights [open questions](#open-questions) to help organize ideas and point toward follow-up work.
+- **Clarifying the landscape for future research.** Beyond showcasing clips, this guide analyzes [control interfaces](#control-interfaces), tracks [related research](#related-research) (streaming RUAs, time-sensitive and GUI benchmarks, and open-source Skydive alternatives), and highlights [open questions](#open-questions) to help organize ideas and point toward follow-up work.
 
 ## Contents
 
@@ -11,7 +11,7 @@ A **curated** guide to [OpenAI Skydive](https://openai.com/index/meet-skydive/) 
 - **[Notable demos](#notable-demos)** — [Early and viral pioneers](#early-and-viral-pioneers) · [Hierarchical control](#hierarchical-control-with-specialist-policies) · [Diverse real-world manipulation](#diverse-real-world-manipulation) · [Mobile manipulation and humanoids](#mobile-manipulation-and-humanoids) · [Long-horizon and dexterous simulation](#long-horizon-and-dexterous-simulation) · [Real-time and force-feedback limits](#real-time-and-force-feedback-limits)
 - **[More demos](#more-demos)** — Comprehensive community catalogs
 - **[Control interfaces](#control-interfaces)** — [GUI](#gui--buttons-keys-and-direct-manipulation) · [Single commands](#single-commands--one-turn-blocking-instruction) · [Asynchronous protocol](#asynchronous-protocol--non-blocking-commands-over-webrtc) · [Code as Policies](#code-as-policies--python-programs) · [Hybrid interface](#hybrid-interface--pixel-queries-commands-and-hotkeys) · [Hierarchical delegation](#hierarchical-delegation--high-level-agent-to-specialist-policy)
-- **[Related research](#related-research)** — [Streaming RUA](#streaming-rua) · [GUI4RUA](#gui4rua) · [Time-sensitive benchmarks](#time-sensitive-benchmarks) · [Open-source loops & GUI benchmarks](#open-source-skydive-style-loops-and-gui-benchmarks)
+- **[Related research](#related-research)** — [Streaming RUA](#streaming-rua) · [GUI4RUA](#gui4rua) · [Time-sensitive benchmarks](#time-sensitive-benchmarks) · [GUI benchmarks](#gui-benchmarks) · [Open-source Skydive alternatives](#open-source-skydive-alternatives)
 - **[Open questions](#open-questions)** — Latency, System 2 / System 0 boundary, and evaluation
 
 ## Benchmark results
@@ -269,20 +269,31 @@ Instead of commanding end-effector steps directly, Skydive acts as a high-level 
 
 - **[RUABench](https://github.com/RLinf/RUABench)** — 65 time-sensitive cross-embodiment manipulation tasks (73 evaluation units) in Isaac Sim 5.1 / Isaac Lab spanning single-arm, bimanual gripper, FR3 + 22-DoF Sharpa dexterous hand, and bimanual dexterous hands across four timing regimes (`offline`, `0.125×`, `0.25×`, and `1.0×` real time).
 
-### Open-source Skydive-style loops and GUI benchmarks
+### GUI benchmarks
 
 <table>
-<tr>
-<td width="32%"><a href="https://github.com/TianyuCodings/NanoSkydive"><img src="assets/nanoskydive.png" alt="NanoSkydive running desktop, browser and MuJoCo robot tasks" width="320"></a></td>
-<td><a href="https://github.com/TianyuCodings/NanoSkydive"><strong>NanoSkydive · Minimal Open Reproduction</strong></a><br>~900-line Python implementation of Skydive’s streaming observe–decide–act loop behind any OpenAI-compatible vision endpoint, shipping with macOS/Linux desktop, browser, and MuJoCo robot manipulation environments.</td>
-</tr>
 <tr>
 <td width="32%"><a href="https://github.com/vegetabledogzy/robo-panda"><img src="assets/robo-panda.jpg" alt="Four parallel MuJoCo browser environments in robo-panda" width="320"></a></td>
 <td><a href="https://github.com/vegetabledogzy/robo-panda"><strong>robo-panda · MuJoCo Benchmark for GUI Agents</strong></a><br>48 blind MuJoCo manipulation tasks with 1–16 parallel browser workers, comparing drag vs. XYZ jog panels across Panda, UR5e, and simulated dexterous hands.</td>
 </tr>
 </table>
 
-- **Related infrastructure & benchmarks:** [Freefall](https://github.com/colonelpanic8/freefall) (unofficial Skydive protocol client used by several headless robotics bridges) · [BiGym 2.0](https://arxiv.org/abs/2610.07594) (walking Unitree G1 household benchmark with VR demos, coding-agent rollouts, and `bigym-teleop` browser controls) · [An Unexpected Robot Policy](https://arxiv.org/abs/2609.24170) (analysis of VLM failures across 42 RoboDojo tasks).
+- **Related benchmarks & analyses:** [BiGym 2.0](https://arxiv.org/abs/2610.07594) (walking Unitree G1 household benchmark with VR demos, coding-agent rollouts, and `bigym-teleop` browser controls) · [An Unexpected Robot Policy](https://arxiv.org/abs/2609.24170) (analysis of VLM failures across 42 RoboDojo tasks).
+
+### Open-source Skydive alternatives
+
+<table>
+<tr>
+<td width="32%"><a href="https://github.com/walidboulanouar/freefall"><img src="assets/freefall.png" alt="Freefall streaming screen and voice architecture" width="320"></a></td>
+<td><a href="https://github.com/walidboulanouar/freefall"><strong>Freefall</strong></a><br>Open-source voice and screen agent for macOS (with Windows/Linux previews) that works with any model—OpenAI, Anthropic, Gemini, OpenRouter, or local servers—streaming change-gated frames, executing planner lines as they arrive, and delegating quick checks to a fast decision model behind a safety gate.</td>
+</tr>
+<tr>
+<td width="32%"><a href="https://github.com/saadkamal/opensky"><img src="assets/opensky.png" alt="Opensky cross-platform open-source voice desktop agent" width="320"></a></td>
+<td><a href="https://github.com/saadkamal/opensky"><strong>Opensky</strong></a><br>Cross-platform open-source desktop agent for macOS, Windows, and Linux with signed installers. Supports voice and text control via ChatGPT, Gemini Live, OpenAI-compatible APIs, or fully offline execution with Ollama and local Whisper.</td>
+</tr>
+</table>
+
+- **More alternatives:** **[manuelpaulo / awesome-skydive-alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives)** — Side-by-side comparison of 120+ open-source Skydive alternatives across platforms, models, local/offline support, safety controls, and maturity.
 
 ## Open questions
 
@@ -296,4 +307,4 @@ Looking across the benchmarks, demos, control interfaces, and related research a
 
 **Source snapshots · 2026-12-17**  
 Thumbnails and notes · [LambdaHumanoid@679fc9e](https://github.com/LambdaHumanoid/Awesome-skydive-robotics/tree/679fc9eae11a0d9f5ff479b421215b27a0bd4ead) · Additional notes · [Wanli-Lee@1a20aa8](https://github.com/Wanli-Lee/awesome-skydive/tree/1a20aa84c22be940c58708c1d03a0d75c8cc5d8c)  
-Interface & research figures · [Embodive@b45a647](https://github.com/AnAQwQ/Embodive/blob/b45a647cb11dbb43279af86cb9ede386b54b34a5/media/g1_head.jpg) · [StreamRUA@449cc38](https://github.com/synsis/StreamRUA/blob/449cc3846a3046a8a8fb07722f4a8d8e5a4aecef/paper/figures/arch_diagram.png) · [PyRUA-Duplex@344d049](https://github.com/DAGroup-PKU/PyRUA-Lean/blob/344d04922c56a0d6cbfe0c7b3aefc61a857ea0e0/assets/duplex/architecture_timeline.png) · [Robodive@86b6f09](https://github.com/OpenDCAI/Robodive/blob/86b6f09d9f0fffb895a50785054b2e6a49805a0c/assets/system_architecture.svg) · [RoboClock@4f569d5](https://github.com/roboclockai/roboclock/blob/4f569d564393a7624eeba1c18bbf493f289e647e/docs/images/readme/overview.png) · [NanoSkydive@2b945f0](https://github.com/TianyuCodings/NanoSkydive/blob/2b945f06a3acd4b567d4beb5f7590cbd526807ac/assets/promo-poster.png) · [robo-panda@6952f4c](https://github.com/vegetabledogzy/robo-panda/blob/6952f4c2d143b322d68b7aeb85e13663f18c0066/media/readme/parallel.jpg) · [Show-Harness poster](https://showlab.github.io/Show-Harness/assets/videos/posters/_main.jpg)
+Interface & research figures · [Embodive@b45a647](https://github.com/AnAQwQ/Embodive/blob/b45a647cb11dbb43279af86cb9ede386b54b34a5/media/g1_head.jpg) · [StreamRUA@449cc38](https://github.com/synsis/StreamRUA/blob/449cc3846a3046a8a8fb07722f4a8d8e5a4aecef/paper/figures/arch_diagram.png) · [PyRUA-Duplex@344d049](https://github.com/DAGroup-PKU/PyRUA-Lean/blob/344d04922c56a0d6cbfe0c7b3aefc61a857ea0e0/assets/duplex/architecture_timeline.png) · [Robodive@86b6f09](https://github.com/OpenDCAI/Robodive/blob/86b6f09d9f0fffb895a50785054b2e6a49805a0c/assets/system_architecture.svg) · [RoboClock@4f569d5](https://github.com/roboclockai/roboclock/blob/4f569d564393a7624eeba1c18bbf493f289e647e/docs/images/readme/overview.png) · [Freefall@8fc22dd](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/assets/freefall-feature-how-it-works.png) · [Opensky@57b982d](https://github.com/saadkamal/opensky/blob/57b982d982fbd126dead40c06f2dbcadb8a16576/docs/banner.png) · [robo-panda@6952f4c](https://github.com/vegetabledogzy/robo-panda/blob/6952f4c2d143b322d68b7aeb85e13663f18c0066/media/readme/parallel.jpg) · [Show-Harness poster](https://showlab.github.io/Show-Harness/assets/videos/posters/_main.jpg)
